@@ -199,6 +199,10 @@ class EoSimEngine:
         result.duration_s = time.time() - start
         result.stdout = sim.get("boot_log", "")
         result.success = sim.get("success", False)
+        if result.success:
+            # The program halted itself, which is the native engine's clean exit.
+            # Any other end is a run that did not exit: -1, as for a timeout.
+            result.exit_code = 0
         result.boot_detected = "booted" in result.stdout.lower()
 
         if log_file:
